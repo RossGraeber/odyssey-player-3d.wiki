@@ -2,13 +2,19 @@
 
 ## Toolchain
 
-- Windows x64.
-- Visual Studio 2026 with the *Desktop development with C++* workload (`CMakePresets.json` uses the `Visual Studio 18 2026` generator; edit the preset if you use another version).
-- CMake 3.21+ and Git.
-- **Immersity / LeiaSR SDK** (headers in `include\sr`, import libs in `lib`). Point `IMMERSITY_SDK_ROOT` at it.
-- **LeiaSR Platform runtime** installed (`%ProgramFiles%\LeiaSR\Platform\bin`). Not required to compile, but the exe will not start without it.
-- 7-Zip on `PATH` (used by the private-dependency bootstrap).
-- For packaging: [NSIS](https://nsis.sourceforge.io/) and/or WiX 4.
+| Dependency | Get it | Notes |
+| --- | --- | --- |
+| Windows x64 | | Windows 10/11 |
+| [Visual Studio 2026](https://visualstudio.microsoft.com/downloads/) | Community is fine | *Desktop development with C++* workload. `CMakePresets.json` uses the `Visual Studio 18 2026` generator; edit the preset for another version |
+| [CMake 3.21+](https://cmake.org/download/) | | Also bundled with the VS C++ workload |
+| [Git for Windows](https://git-scm.com/download/win) | | Submodules required |
+| **Immersity / LeiaSR SDK** | [immersity.ai/developers](https://immersity.ai/developers) → [SDK portal](https://support.immersity.ai/sdk) (account required); no public download, contact sdk.support@leiainc.com if the portal does not offer Windows | Unzip anywhere (`include\sr`, `lib`); point `IMMERSITY_SDK_ROOT` at it. Built against 1.34.x |
+| **LeiaSR Platform runtime** | [Samsung Odyssey 3D Hub](https://apps.microsoft.com/detail/xp8lx6slrzb813) (Microsoft Store) or your display vendor's package | Installs to `%ProgramFiles%\LeiaSR\Platform\bin`. Not needed to compile; exe will not start without it |
+| [7-Zip](https://www.7-zip.org/download.html) | on `PATH` | Used by `tools\bootstrap-private-deps.ps1` |
+| [NSIS 3](https://nsis.sourceforge.io/Download) | packaging only | Produces the `.exe` installer published on Releases |
+| [WiX 4](https://wixtoolset.org/docs/intro/) + [.NET SDK](https://dotnet.microsoft.com/download) | optional, MSI only | Installed as a dotnet tool, see below |
+
+Fetched automatically by the scripts below: [vcpkg](https://github.com/microsoft/vcpkg) (submodule, provides FFmpeg), [LAV Filters 0.83](https://github.com/Nevcairiel/LAVFilters/releases/tag/0.83) and its Intel MFX plugin.
 
 ## Clone and dependencies
 

@@ -4,7 +4,11 @@
 
 - Windows 10/11 x64.
 - An Immersity / LeiaSR display (Samsung Odyssey G90XF or other supported panel) for 3D output. Without one the player still runs in 2D.
-- **LeiaSR Platform runtime installed.** Odyssey does not ship the SR runtime; it loads `SimulatedReality*.dll` and `opencv_world343.dll` from `%ProgramFiles%\LeiaSR\Platform\bin` (or the directory named by `ODYSSEY_IMMERSITY_RUNTIME_DIR`). Install the LeiaSR Platform from Leia / Samsung before running Odyssey and make sure its service is running.
+- **LeiaSR Platform runtime installed.** Odyssey does not ship the SR runtime; it loads `SimulatedReality*.dll` and `opencv_world343.dll` from `%ProgramFiles%\LeiaSR\Platform\bin` (or the directory named by `ODYSSEY_IMMERSITY_RUNTIME_DIR`). Get it from your display vendor:
+  - **Samsung Odyssey 3D (G90XF):** install [Samsung Odyssey 3D Hub](https://apps.microsoft.com/detail/xp8lx6slrzb813) from the Microsoft Store. It installs the LeiaSR runtime and SR Service (a standalone copy of the runtime installer is left in `C:\Program Files\Odyssey 3D Hub\InstallerFiles`).
+  - **Acer SpatialLabs:** the runtime ships with [SpatialLabs Experience Center](https://www.acer.com/us-en/spatiallabs).
+  - **Other / developers:** [Immersity developer portal](https://immersity.ai/developers) → [SDK portal](https://support.immersity.ai/sdk) (account required).
+- The Visual C++ runtime is bundled in the installer; nothing else to install.
 
 ## Install
 
@@ -68,7 +72,7 @@ Otherwise the player shows a normal 2D image. Press **F** to go fullscreen on th
 
 | Symptom | Fix |
 | --- | --- |
-| Launch fails with a missing `SimulatedReality*.dll` | Install the LeiaSR Platform, or set `ODYSSEY_IMMERSITY_RUNTIME_DIR` to its `bin` folder |
+| Launch fails with a missing `SimulatedReality*.dll` | Install the LeiaSR runtime ([Samsung Odyssey 3D Hub](https://apps.microsoft.com/detail/xp8lx6slrzb813) on a G90XF), or set `ODYSSEY_IMMERSITY_RUNTIME_DIR` to its `bin` folder |
 | Always 2D | Check the SR service is running, the window is fullscreen on the 3D panel, and it has focus |
 | ISO opens but the wrong movie / bonus content plays | Press **I** and choose another title |
 | No subtitles | Only SRT (UTF-8), embedded SubRip and PGS are read; check the Captions menu is not Off |
